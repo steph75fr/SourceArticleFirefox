@@ -13,7 +13,11 @@ function showUnavailable(message) {
 
 async function displayArticleSource() {
   try {
-    const [tab] = await api.tabs.query({ active: true, currentWindow: true });
+    // Lire l'onglet source, pas celui de la nouvelle fenêtre.
+    const sourceId = location.hash.slice(1);
+    const tab = /^\d+$/.test(sourceId)
+      ? await api.tabs.get(Number(sourceId))
+      : null;
     if (!tab || !tab.url) {
       showUnavailable(
         "Cette page n'est pas accessible à l'extension. " +
@@ -43,6 +47,13 @@ async function displayArticleSource() {
   }
 }
 
-document.getElementById("close-popup").addEventListener("click", () => window.close());
+document.getElementById("close-popup").addEventListener("click", async () => {
+  try {
+    const current = await api.windows.getCurrent();
+    await api.windows.remove(current.id);
+  } catch {
+    window.close();
+  }
+});
 
 displayArticleSource();
