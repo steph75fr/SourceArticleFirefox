@@ -1,10 +1,21 @@
 # SourceArticleFirefox
 
-Version : 0.1.2
+Version : 0.1.3
 
 Extension Manifest V3 compatible Google Chrome et Mozilla Firefox.
 
-## Nouveautés 0.1.2
+## Nouveautés 0.1.3
+
+- Réutilisation de la fenêtre ouverte : un clic sur l'icône depuis une autre page actualise le titre, le domaine et l'URL complète.
+- Icône **Enregistrer** : création ou ajout dans un document Word PagesWebVisitees.docx.
+- Pour ajouter une entrée : sélectionner le document existant, puis choisir le même nom et le même dossier dans la boîte d'enregistrement et confirmer le remplacement de la version précédente. Fermer Word avant de remplacer le fichier.
+- Pour la première entrée : créer un nouveau fichier.
+- Le navigateur impose la sélection du document existant et la confirmation de l'enregistrement. Aucun accès silencieux à C:/Users/nom/Downloads. Le dossier proposé dépend des réglages du navigateur.
+- La fenêtre conserve l'entrée affichée jusqu'au prochain clic sur l'icône. Aucune sauvegarde automatique.
+- DOCX standard non chiffré, non signé, 25 Mo maximum. Les entrées précédentes sont conservées. Garder une copie de sauvegarde d'un document important.
+- Aucune bibliothèque externe ni requête réseau. Le traitement est local.
+
+## Nouveautés 0.1.2 (historique)
 
 - Fenêtre indépendante : elle reste ouverte après un clic ailleurs.
 - Le bouton **Fermer** ferme uniquement cette fenêtre.
@@ -23,15 +34,16 @@ Afficher le titre de l'onglet actif et son nom de domaine (hostname) sur les pag
 
 ## Confidentialité et permissions
 
-La seule permission, `activeTab`, donne temporairement accès au titre et à l'URL de l'onglet actif lorsque l'utilisateur sollicite l'extension. Elle évite un accès permanent à tous les sites visités.
+La permission `activeTab`, donne temporairement accès au titre et à l'URL de l'onglet actif lorsque l'utilisateur sollicite l'extension. Elle évite un accès permanent à tous les sites visités.
 
-Aucun stockage, cookie, historique, appel réseau, serveur externe, bibliothèque externe ni injection de script dans les pages. Les valeurs sont affichées en texte brut avec `textContent`.
+La permission `downloads` permet d'ouvrir la boîte d'enregistrement du DOCX et de suivre son téléchargement local. Aucun stockage interne persistant, cookie, consultation d'historique, appel réseau, serveur externe, bibliothèque externe ni injection de script dans les pages. Les valeurs sont affichées en texte brut avec `textContent`. L'URL complète peut contenir des paramètres sensibles : seules les pages explicitement enregistrées sont ajoutées au fichier Word.
 
 ## Fichiers
 
 - `manifest.json` : configuration Manifest V3.
 - `popup.html` : interface.
-- `popup.js` : lecture et affichage.
+- `popup.js` : affichage et export.
+- `docx.js` : création et ajout au document Word local.
 - `background.js` : ouverture de la fenêtre indépendante.
 - `README.md` : documentation.
 - `icons/` : icônes PNG (16, 32, 48 et 128 pixels).
@@ -73,6 +85,12 @@ Effectuer les quatre essais dans Chrome et Firefox.
 2. **Adresse avec paramètres** : ouvrir https://example.com/?test=123#section . Le domaine doit rester `example.com`, sans protocole, port, chemin, paramètres ni fragment.
 3. **Titre vide** : utiliser une page HTTP ou HTTPS sans titre ou avec un élément HTML title vide. Si le navigateur renvoie un titre vide, le module affiche « Titre indisponible » et le domaine. Certains navigateurs renvoient une adresse comme titre de remplacement ; celle-ci sera alors affichée.
 4. **Page interne** : ouvrir `chrome://settings` dans Chrome ou `about:preferences` dans Firefox. Si le navigateur permet d'ouvrir la fenêtre du module, les champs doivent indiquer « Titre indisponible », « Domaine indisponible » et un message invitant à ouvrir une page HTTP ou HTTPS.
+
+## Vérifications de la version 0.1.3
+
+1. Ouvrir une page, cliquer sur l'icône, puis recommencer sur une deuxième page : la même fenêtre affiche la nouvelle URL complète.
+2. Enregistrer un nouveau DOCX et vérifier son contenu dans Word.
+3. Depuis une autre page, choisir Ajouter à un fichier existant, sélectionner le premier DOCX, enregistrer sous le même nom et confirmer le remplacement. Vérifier les deux entrées.
 
 ## Vérifications de la version 0.1.2
 
