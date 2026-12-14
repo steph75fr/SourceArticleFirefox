@@ -43,4 +43,6 @@ async function displayArticleSource() {
   }
 }
 
+document.getElementById("close-popup").addEventListener("click", () => window.close());
+
 displayArticleSource();

@@ -1,8 +1,13 @@
 # SourceArticleFirefox
 
-Version : 0.1.0
+Version : 0.1.1
 
 Extension Manifest V3 compatible Google Chrome et Mozilla Firefox.
+
+## Nouveautés 0.1.1
+
+- Icône personnalisée : document blanc sur fond bleu avec repère turquoise.
+- Bouton **Fermer** pour fermer la fenêtre de l’extension sans fermer l’onglet.
 
 ## Objectif
 
@@ -20,6 +25,7 @@ Aucun stockage, cookie, historique, appel réseau, serveur externe, bibliothèqu
 - `popup.html` : interface.
 - `popup.js` : lecture et affichage.
 - `README.md` : documentation.
+- `icons/` : icônes PNG (16, 32, 48 et 128 pixels).
 
 ## Télécharger
 
@@ -58,6 +64,10 @@ Effectuer les quatre essais dans Chrome et Firefox.
 2. **Adresse avec paramètres** : ouvrir https://example.com/?test=123#section . Le domaine doit rester `example.com`, sans protocole, port, chemin, paramètres ni fragment.
 3. **Titre vide** : utiliser une page HTTP ou HTTPS sans titre ou avec un élément HTML title vide. Si le navigateur renvoie un titre vide, le module affiche « Titre indisponible » et le domaine. Certains navigateurs renvoient une adresse comme titre de remplacement ; celle-ci sera alors affichée.
 4. **Page interne** : ouvrir `chrome://settings` dans Chrome ou `about:preferences` dans Firefox. Si le navigateur permet d'ouvrir la fenêtre du module, les champs doivent indiquer « Titre indisponible », « Domaine indisponible » et un message invitant à ouvrir une page HTTP ou HTTPS.
+
+## Vérifications de la version 0.1.1
+
+Vérifier que la nouvelle icône apparaît et que le bouton **Fermer** ferme uniquement la fenêtre de l’extension.
 
 ## Mise à jour
 
