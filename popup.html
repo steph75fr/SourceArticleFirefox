@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SourceArticleFirefox</title>
+  <style>
+    body { font-family: Arial, sans-serif; width: 300px; padding: 16px; margin: 0; background: #f5f7fa; color: #1f2937; }
+    h1 { font-size: 19px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid #d1d5db; }
+    .field { margin-bottom: 12px; padding: 10px; background: white; border: 1px solid #d1d5db; border-radius: 6px; }
+    h2 { font-size: 12px; font-weight: bold; color: #4b5563; margin: 0 0 6px; }
+    .value { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; margin: 0; }
+    #status { font-size: 13px; line-height: 1.5; color: #92400e; margin: 8px 0; }
+    footer { font-size: 11px; color: #6b7280; text-align: center; margin-top: 16px; }
+  </style>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <h1>SourceArticleFirefox</h1>
+  <section class="field">
+    <h2>Titre</h2>
+    <p id="article-title" class="value">Chargement…</p>
+  </section>
+  <section class="field">
+    <h2>Domaine</h2>
+    <p id="article-domain" class="value">Chargement…</p>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <footer>Version 0.1.0 — Aucune collecte de données</footer>
+</body>
+</html>
