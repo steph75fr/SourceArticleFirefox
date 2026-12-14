@@ -1,2 +1,74 @@
 # SourceArticleFirefox
-Extension Firefox qui donne le nom du site source d'un article et le nom de l'article
+
+Version : 0.1.0
+
+Extension Manifest V3 compatible Google Chrome et Mozilla Firefox.
+
+## Objectif
+
+Afficher le titre de l'onglet actif et son nom de domaine (hostname) sur les pages HTTP et HTTPS. Le titre de l'onglet n'est pas nécessairement celui de l'article.
+
+## Confidentialité et permissions
+
+La seule permission, `activeTab`, donne temporairement accès au titre et à l'URL de l'onglet actif lorsque l'utilisateur sollicite l'extension. Elle évite un accès permanent à tous les sites visités.
+
+Aucun stockage, cookie, historique, appel réseau, serveur externe, bibliothèque externe ni injection de script dans les pages. Les valeurs sont affichées en texte brut avec `textContent`.
+
+## Fichiers
+
+- `manifest.json` : configuration Manifest V3.
+- `popup.html` : interface.
+- `popup.js` : lecture et affichage.
+- `README.md` : documentation.
+
+## Télécharger
+
+1. Ouvrir https://github.com/steph75fr/SourceArticleFirefox
+2. Cliquer sur **Code**, puis **Download ZIP**.
+3. Décompresser entièrement le ZIP.
+4. Repérer le dossier contenant directement `manifest.json`. Conserver ce dossier pendant l'utilisation.
+
+## Chrome
+
+1. Ouvrir `chrome://extensions`.
+2. Activer le **Mode développeur**.
+3. Cliquer sur **Charger l'extension non empaquetée**.
+4. Sélectionner le dossier contenant `manifest.json`.
+5. Ouvrir une page HTTP ou HTTPS et cliquer sur SourceArticleFirefox dans le menu Extensions. Épingler l'extension si souhaité.
+
+Pour retirer le module : ouvrir `chrome://extensions`, repérer SourceArticleFirefox, cliquer sur **Supprimer** et confirmer.
+
+## Firefox
+
+1. Ouvrir `about:debugging`.
+2. Cliquer sur **Ce Firefox**.
+3. Cliquer sur **Charger un module complémentaire temporaire**.
+4. Sélectionner le fichier `manifest.json` du dossier décompressé.
+5. Ouvrir une page HTTP ou HTTPS et cliquer sur SourceArticleFirefox dans le menu Extensions.
+
+L'installation est temporaire : le module est retiré au redémarrage de Firefox. Il faut alors le charger de nouveau.
+
+Pour retirer le module : ouvrir `about:debugging`, choisir **Ce Firefox**, puis **Supprimer** à côté de SourceArticleFirefox.
+
+## Quatre essais fonctionnels
+
+Effectuer les quatre essais dans Chrome et Firefox.
+
+1. **Page HTTPS classique** : ouvrir https://example.com/ . Le titre de l'onglet et le domaine `example.com` doivent apparaître.
+2. **Adresse avec paramètres** : ouvrir https://example.com/?test=123#section . Le domaine doit rester `example.com`, sans protocole, port, chemin, paramètres ni fragment.
+3. **Titre vide** : utiliser une page HTTP ou HTTPS sans titre ou avec un élément HTML title vide. Si le navigateur renvoie un titre vide, le module affiche « Titre indisponible » et le domaine. Certains navigateurs renvoient une adresse comme titre de remplacement ; celle-ci sera alors affichée.
+4. **Page interne** : ouvrir `chrome://settings` dans Chrome ou `about:preferences` dans Firefox. Si le navigateur permet d'ouvrir la fenêtre du module, les champs doivent indiquer « Titre indisponible », « Domaine indisponible » et un message invitant à ouvrir une page HTTP ou HTTPS.
+
+## Mise à jour
+
+Télécharger le nouveau ZIP, le décompresser, remplacer les fichiers dans le dossier local, puis recharger le module depuis `chrome://extensions` ou `about:debugging`.
+
+## Documentation technique
+
+- https://developer.chrome.com/docs/extensions/
+- https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/activeTab_permission
+- https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/
+
+## Dépôt
+
+https://github.com/steph75fr/SourceArticleFirefox
