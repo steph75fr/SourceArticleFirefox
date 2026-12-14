@@ -1,8 +1,16 @@
 # SourceArticleFirefox
 
-Version : 0.1.1
+Version : 0.1.2
 
 Extension Manifest V3 compatible Google Chrome et Mozilla Firefox.
+
+## Nouveautés 0.1.2
+
+- Fenêtre indépendante : elle reste ouverte après un clic ailleurs.
+- Le bouton **Fermer** ferme uniquement cette fenêtre.
+- La fenêtre peut passer derrière une autre fenêtre ; elle n'est pas forcée au premier plan.
+- Le titre et le domaine correspondent à l'onglet depuis lequel l'extension a été ouverte, au moment de la lecture initiale.
+- Un nouveau clic sur l'icône peut ouvrir une nouvelle fenêtre.
 
 ## Nouveautés 0.1.1
 
@@ -24,6 +32,7 @@ Aucun stockage, cookie, historique, appel réseau, serveur externe, bibliothèqu
 - `manifest.json` : configuration Manifest V3.
 - `popup.html` : interface.
 - `popup.js` : lecture et affichage.
+- `background.js` : ouverture de la fenêtre indépendante.
 - `README.md` : documentation.
 - `icons/` : icônes PNG (16, 32, 48 et 128 pixels).
 
@@ -64,6 +73,10 @@ Effectuer les quatre essais dans Chrome et Firefox.
 2. **Adresse avec paramètres** : ouvrir https://example.com/?test=123#section . Le domaine doit rester `example.com`, sans protocole, port, chemin, paramètres ni fragment.
 3. **Titre vide** : utiliser une page HTTP ou HTTPS sans titre ou avec un élément HTML title vide. Si le navigateur renvoie un titre vide, le module affiche « Titre indisponible » et le domaine. Certains navigateurs renvoient une adresse comme titre de remplacement ; celle-ci sera alors affichée.
 4. **Page interne** : ouvrir `chrome://settings` dans Chrome ou `about:preferences` dans Firefox. Si le navigateur permet d'ouvrir la fenêtre du module, les champs doivent indiquer « Titre indisponible », « Domaine indisponible » et un message invitant à ouvrir une page HTTP ou HTTPS.
+
+## Vérifications de la version 0.1.2
+
+Ouvrir l'extension, cliquer dans la page web, puis revenir à la fenêtre : elle doit rester ouverte. Vérifier que le titre et le domaine correspondent à l'onglet source et que **Fermer** ferme la fenêtre sans fermer cet onglet.
 
 ## Vérifications de la version 0.1.1
 
